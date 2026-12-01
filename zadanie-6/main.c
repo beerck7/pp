@@ -139,9 +139,13 @@ void pokaz_wszystkie(const Rejestr *r){
         printf("Rejestr jest pusty.\n");
     }
 
-    for(int i = 0; i < r->liczba; i++){
+    for(int i = r->liczba - 1; i >= 0; i--){
         pokaz_jedno(&r->tab[i]);
     }
+
+    // for(int i = 0; i < r->liczba; i++){
+    //     pokaz_jedno(&r->tab[i]);
+    // }
 }
 
 void szukaj_id(const Rejestr *r, int id){
@@ -241,6 +245,7 @@ void raport(const Rejestr *r, int modul){
     printf("Srednia pomiarow: %.2f\n", suma / r->liczba);
     printf("ID najwyzszego pomiaru: %d\n", r->tab[indeks_max].id);
     printf("Liczba zdarzen z modulu %d: %d\n", modul, liczba_modulu);
+
 }
 
 int main(){
@@ -256,20 +261,20 @@ int main(){
         return 1;
     }
 
-    printf("PUSTY REJESTR\n");
-    pokaz_wszystkie(&r);
-    raport(&r, 1);
+    // printf("PUSTY REJESTR\n");
+    // pokaz_wszystkie(&r);
+    // raport(&r, 1);
 
-    printf("\nDODAWANIE ZDARZEN\n");
+    // printf("\nDODAWANIE ZDARZEN\n");
 
-    dodaj(&r, 1, 0, 20);
-    dodaj(&r, 2, 1, 45);
-    printf("\nTEST BLEDU ALOKACJI\n");
-    test_bledu_alokacji = 1;
-    if(!dodaj(&r, 3, 2, 70)){
-        printf("Wpis nie zostal dodany. Wczesniejsze dane:\n");
-        pokaz_wszystkie(&r);
-    }
+    // dodaj(&r, 1, 0, 20);
+    // dodaj(&r, 2, 1, 45);
+    // printf("\nTEST BLEDU ALOKACJI\n");
+    // test_bledu_alokacji = 1;
+    // if(!dodaj(&r, 3, 2, 70)){
+    //     printf("Wpis nie zostal dodany. Wczesniejsze dane:\n");
+    //     pokaz_wszystkie(&r);
+    // }
     test_bledu_alokacji = 0;
     dodaj(&r, 3, 2, 70);
     dodaj(&r, 1, 3, 110);
@@ -278,9 +283,9 @@ int main(){
 
     pokaz_wszystkie(&r);
 
-    printf("\nSZUKANIE PO ID\n");
-    szukaj_id(&r, 3);
-    szukaj_id(&r, 99);
+    // printf("\nSZUKANIE PO ID\n");
+    // szukaj_id(&r, 3);
+    // szukaj_id(&r, 99);
 
     printf("\nZDARZENIA MODULU 1\n");
     szukaj_modulu(&r, 1);
@@ -288,37 +293,37 @@ int main(){
     printf("\nZAGROZENIE POZIOMU 2\n");
     szukaj_zagrozenia(&r, 2);
 
-    printf("\nRAPORT\n");
-    raport(&r, 1);
+    // printf("\nRAPORT\n");
+    // raport(&r, 1);
 
-    printf("\nNIEPOPRAWNE DANE\n");
-    dodaj(&r, 1, 5, 30);
-    dodaj(&r, 0, 1, 30);
+    // printf("\nNIEPOPRAWNE DANE\n");
+    // dodaj(&r, 1, 5, 30);
+    // dodaj(&r, 0, 1, 30);
 
-    printf("\nUSUWANIE\n");
+    // printf("\nUSUWANIE\n");
 
-    if(usun(&r, 1)){
-        printf("Usunieto pierwsze zdarzenie: ID 1.\n");
-    }
+    // if(usun(&r, 1)){
+    //     printf("Usunieto pierwsze zdarzenie: ID 1.\n");
+    // }
 
-    if(usun(&r, 6)){
-        printf("Usunieto ostatnie zdarzenie: ID 6.\n");
-    }
+    // if(usun(&r, 6)){
+    //     printf("Usunieto ostatnie zdarzenie: ID 6.\n");
+    // }
 
-    if(usun(&r, 3)){
-        printf("Usunieto srodkowe zdarzenie: ID 3.\n");
-    }
+    // if(usun(&r, 3)){
+    //     printf("Usunieto srodkowe zdarzenie: ID 3.\n");
+    // }
 
-    if(usun(&r, 99) == 0){
-        printf("Nie znaleziono ID 99.\n");
-    }
+    // if(usun(&r, 99) == 0){
+    //     printf("Nie znaleziono ID 99.\n");
+    // }
 
-    printf("\nREJESTR PO USUNIECIU\n");
-    pokaz_wszystkie(&r);
+    // printf("\nREJESTR PO USUNIECIU\n");
+    // pokaz_wszystkie(&r);
 
-    printf("\nDODANIE PO USUNIECIU\n");
-    dodaj(&r, 3, 3, 95);
-    pokaz_wszystkie(&r);
+    // printf("\nDODANIE PO USUNIECIU\n");
+    // dodaj(&r, 3, 3, 95);
+    // pokaz_wszystkie(&r);
 
     printf("\nRAPORT KONCOWY\n");
     raport(&r, 1);
