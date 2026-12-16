@@ -1,0 +1,5 @@
+probe; WARNING: signal unstable
+antenna; OK: link restored
+
+camera; warning: image unavailable
+relay; INFO: previous warning cleared

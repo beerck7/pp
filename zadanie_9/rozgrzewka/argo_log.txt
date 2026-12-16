@@ -1,0 +1,6 @@
+probe;NO REPLY
+antenna;OK
+
+camera
+probe ; NO REPLY
+camera;NO REPLY

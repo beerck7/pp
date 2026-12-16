@@ -1,0 +1,3 @@
+probe ; Connection restored
+camera; Image unavailable
+probe; Diagnostics complete

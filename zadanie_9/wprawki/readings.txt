@@ -1,0 +1,4 @@
+probe;78
+camera;85
+antenna;80
+probe;92

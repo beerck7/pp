@@ -1,0 +1,5 @@
+module,tested,failed
+probe,10,3
+camera,8,2
+antenna,0,0
+relay,5,0
