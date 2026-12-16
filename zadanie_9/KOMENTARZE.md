@@ -6,24 +6,25 @@ po samej nazwie. Wszystkie pliki sa otwierane przez `with` i `encoding="utf-8"`.
 
 ## Rozgrzewka
 
-**01_argo.py** - nie mam skryptu z wykladu, wiec odtworzylem go: `load_events`,
-`count_missed`, `save_report` (csv.writer), `show_problems` (csv.DictReader).
-Jesli na wykladzie wygladal inaczej, podmien na tamten i porownaj.
+**01_argo.py** - skrypt z wykladu (W9), bez docstringow. Dopisane sa tylko dwa
+`print()` w `else`, zeby bylo widac liste krotek i ich liczbe.
 
 Przewidywania:
 1. **4 krotki**: probe/NO REPLY, antenna/OK, probe/NO REPLY, camera/NO REPLY.
-   Pusty wiersz jest pomijany, a `probe ; NO REPLY` po `strip()` jest normalnym wpisem.
-2. **Wiersz 4** (`camera`) - nie ma srednika, wiec `split(";")` daje 1 pole
-   zamiast 2 i jest komunikat o bledzie. Pusty wiersz 3 to nie blad, tylko pominiecie.
+   Pusty wiersz jest pomijany (`if not text: continue`), a `probe ; NO REPLY`
+   po `strip()` na calym wierszu i na obu polach jest normalnym wpisem.
+2. **Wiersz 4** (`camera`) - nie ma srednika, wiec `split(";")` daje `["camera"]`,
+   czyli 1 pole zamiast 2. Wypisze sie `Line 4: expected two fields`.
+   Numer liczy `enumerate(..., start=1)`, wiec pusty wiersz 3 tez sie liczy.
 3. `argo_report.csv`:
    ```
-   module,missed
+   module,missed_replies
    probe,2
    camera,1
    ```
-   antenna nie ma w raporcie, bo liczone sa tylko NO REPLY. Jesli skrypt z
-   wykladu wpisywal tez moduly z zerem, to doszedlby wiersz `antenna,0`.
-4. Wyswietli sie **probe** (jedyny z co najmniej 2 brakami).
+   antenna nie ma w raporcie, bo `count_missed_replies` dodaje do slownika
+   tylko moduly z NO REPLY.
+4. Wyswietli sie `probe: 2 missed replies` (jedyny z co najmniej 2 brakami).
 
 **02_count_replies.py** - zwykle dwa liczniki w petli. Dla nieistniejacego modulu
 i pustej listy petla nic nie zliczy, wiec wychodzi (0, 0) bez dodatkowego `if`.
@@ -45,7 +46,8 @@ Wiersze z samymi spacjami tez sa pomijane, bo `strip()` robi z nich "".
   ktory ja wywoluje. W `temperatures.txt` jest tez pusty wiersz i wiersz ze spacjami.
 - **06** - dla modulu, ktorego nie ma (relay), zwraca `[]`.
 - **07** - sprawdzam dlugosc (dokladnie 6 znakow), poczatek `MOD-` i czy dwa
-  ostatnie znaki sa cyframi. Numer wiersza liczy tez puste wiersze, dlatego
+  ostatnie znaki sa cyframi. Numer wiersza daje `enumerate(plik, start=1)`, jak
+  w `load_events` z wykladu, i liczy tez puste wiersze, dlatego
   MOD-7 jest w wierszu 4, a nie 3.
 - **08** - slownik od razu ma trzy klucze z zerami, wiec ERROR ma 0 mimo ze nie
   wystapil. `debug` nie jest w slowniku, wiec jest pomijany. Pusty wiersz tez.

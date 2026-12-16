@@ -11,9 +11,7 @@ def is_valid_module_id(module_id):
 
 
 with open("module_ids.txt", "r", encoding="utf-8") as plik:
-    numer = 0
-    for linia in plik:
-        numer += 1
+    for numer, linia in enumerate(plik, start=1):
         linia = linia.strip()
         if linia == "":
             continue
