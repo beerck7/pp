@@ -1,0 +1,155 @@
+Zajęcia 9
+PP26/27C
+Tydzień 9
+Zajęcia 9
+Wymagania zaliczenia
+Rozgrzewka
+ 1. Przewidź wynik przed uruchomieniem
+
+Na wykładzie skrypt ARGO wczytywał zdarzenia z pliku argo_log.txt, zapisywał liczbę brakujących odpowiedzi do argo_report.csv i wyświetlał moduły z co najmniej dwiema brakującymi odpowiedziami.
+
+Zapisz poniższe dane w pliku argo_log.txt. Zachowaj pusty wiersz.
+
+probe;NO REPLY
+antenna;OK
+
+camera
+probe ; NO REPLY
+camera;NO REPLY
+Przed uruchomieniem skryptu odpowiedz na pytania.
+
+Ile krotek znajdzie się na liście zwróconej przez load_events()?
+Który wiersz spowoduje wyświetlenie komunikatu o błędzie? Podaj jego numer.
+Jaką zawartość będzie miał plik argo_report.csv, łącznie z nagłówkiem?
+Który moduł zostanie wyświetlony po odczytaniu raportu?
+Uruchom skrypt z wykładu i porównaj wynik ze swoimi przewidywaniami.
+
+ 2. Podsumowanie dla jednego modułu
+
+Napisz funkcję count_replies(events, module_name). Parametr events to lista krotek (module, status), a module_name to nazwa modułu, którego odpowiedzi chcemy podsumować. Każdy status ma wartość OK lub NO REPLY.
+
+Funkcja zwraca krotkę (received, missed), czyli liczbę odebranych i brakujących odpowiedzi wskazanego modułu. Jeśli moduł nie występuje na liście lub lista jest pusta, funkcja zwraca (0, 0).
+
+events = [
+    ("probe", "NO REPLY"),
+    ("antenna", "OK"),
+    ("probe", "OK"),
+    ("probe", "NO REPLY"),
+]
+
+print(count_replies(events, "probe"))   # (1, 2)
+print(count_replies(events, "camera"))  # (0, 0)
+
+ 3. Wyszukaj komunikaty ostrzegawcze
+
+Dziennik diagnostyczny argo_messages.txt zawiera nazwę modułu i treść komunikatu oddzielone średnikiem. Każdy niepusty wiersz ma dokładnie dwa pola. W pliku mogą występować puste wiersze lub wiersze zawierające tylko białe znaki.
+
+probe; WARNING: signal unstable
+antenna; OK: link restored
+
+camera; warning: image unavailable
+relay; INFO: previous warning cleared
+Otwórz plik za pomocą with i odczytuj go wiersz po wierszu. Pomiń puste wiersze. Podziel każdy pozostały wiersz na dwa pola i usuń białe znaki z ich końców.
+
+Wyświetl tylko te komunikaty, które zaczynają się od WARNING:, niezależnie od wielkości liter. Użyj upper() i startswith() do sprawdzenia warunku. Przy wyświetlaniu zachowaj oryginalną wielkość liter komunikatu. Pokaż nazwę modułu, myślnik i komunikat.
+
+Wprawki programistyczne
+Zadania są niezależne. Gdy w zadaniu podano przykładową zawartość pliku, zapisz ją przed uruchomieniem programu. Pliki tekstowe otwieraj za pomocą with i używaj kodowania UTF‑8.
+
+1. Funkcje - liczba przekroczeń
+
+Napisz funkcję count_above(readings, limit), która przyjmuje listę pomiarów oraz wartość graniczną. Funkcja zwraca liczbę pomiarów większych od podanej granicy. Dla pustej listy zwraca 0.
+
+Sprawdź działanie funkcji dla listy [18, 25, 30, 25, 32] i granicy 25. Oczekiwany wynik to 2.
+
+2. Funkcje - czyszczenie nazwy modułu
+
+Napisz funkcję normalize_name(name), która usuwa białe znaki z początku i końca nazwy modułu oraz zamienia pozostałe litery na małe. Funkcja zwraca wynik jako napis.
+
+Przykładowe wywołania:
+
+normalize_name(" CAMERA ") zwraca "camera".
+normalize_name("\tMain Antenna\n") zwraca "main antenna".
+normalize_name(" ") zwraca "".
+3. Liczba wierszy w pliku
+
+Napisz program, który odczyta plik modules.txt wiersz po wierszu, a następnie wyświetli liczbę wierszy. Policz również puste wiersze.
+
+Dla pliku o poniższej zawartości wynik wynosi 4.
+
+probe
+
+camera
+antenna
+4. Zapis listy modułów
+
+W programie utwórz listę ["probe", "camera", "antenna"]. Zapisz jej elementy do pliku active_modules.txt w podanej kolejności, po jednej nazwie w każdym wierszu. Przy ponownym uruchomieniu programu plik ma zawierać tylko bieżącą listę. Użyj write() i dodaj \n po każdej nazwie.
+
+5. Maksymalny pomiar
+
+Plik temperatures.txt zawiera po jednej temperaturze całkowitej w wierszu. Mogą pojawić się też puste wiersze lub wiersze zawierające tylko białe znaki.
+
+Napisz funkcję load_temperatures(path), która odczyta plik, pominie puste wiersze i zwróci listę liczb całkowitych. W kodzie wywołującym funkcję wyświetl największą temperaturę. Jeśli lista jest pusta, wyświetl No readings.
+
+Dla pliku z wartościami -8, -3 i -12 oczekiwany wynik to -3.
+
+6. Wyszukiwanie wpisów dla modułu
+
+Każdy wiersz pliku messages.txt zawiera nazwę modułu i komunikat oddzielone średnikiem. Przy separatorze mogą występować dodatkowe spacje. Załóż, że każdy wiersz zawiera dokładnie dwa pola.
+
+probe ; Connection restored
+camera; Image unavailable
+probe; Diagnostics complete
+Napisz funkcję find_messages(path, module_name), która zwraca listę komunikatów wskazanego modułu w kolejności z pliku. Usuń białe znaki z końców obu pól. Nazwę modułu porównuj dokładnie, z uwzględnieniem wielkości liter. Gdy modułu nie ma w pliku, zwróć pustą listę.
+
+Dla "probe" oczekiwany wynik to ["Connection restored", "Diagnostics complete"].
+
+7. Kontrola identyfikatorów
+
+Plik module_ids.txt zawiera po jednym identyfikatorze w wierszu. Poprawny identyfikator zaczyna się od MOD- i po myślniku ma dokładnie dwie cyfry od 0 do 9.
+
+Napisz funkcję is_valid_module_id(module_id), która zwraca True dla poprawnego identyfikatora i False w pozostałych przypadkach. Odczytaj plik wiersz po wierszu, usuń białe znaki z końców i pomiń puste wiersze. Dla każdego błędnego identyfikatora wyświetl numer wiersza i wartość.
+
+Dla poniższych danych zgłoś SEN-04 w wierszu 2 oraz MOD-7 w wierszu 4.
+
+MOD-07
+SEN-04
+
+MOD-7
+MOD-12
+8. Liczba zdarzeń według poziomu
+
+Plik levels.txt zawiera po jednym poziomie zdarzenia w wierszu. Dozwolone poziomy to INFO, WARNING i ERROR. W pliku mogą być zapisane małymi lub wielkimi literami, z dodatkowymi białymi znakami na końcach.
+
+Napisz funkcję count_levels(path), która zwraca słownik z liczbą wystąpień każdego z trzech poziomów. Poziom, który się nie pojawił, ma licznik 0. Pomiń puste wiersze oraz wartości spoza listy dozwolonych poziomów. Wyświetl otrzymany słownik.
+
+Dla kolejnych wierszy info, WARNING, Info i debug oczekiwany wynik to {"INFO": 2, "WARNING": 1, "ERROR": 0}.
+
+9. Eksport pomiarów alarmowych
+
+Plik readings.txt zawiera nazwę modułu i pomiar całkowity oddzielone średnikiem. Załóż, że wszystkie wiersze są poprawne.
+
+probe;78
+camera;85
+antenna;80
+probe;92
+Napisz funkcję export_alerts(input_path, output_path, limit), która odczyta pomiary i zapisze do pliku CSV te, których wartość jest większa lub równa granicy limit. Zachowaj kolejność wpisów z pliku wejściowego. Użyj csv.writer i zapisz nagłówek także wtedy, gdy żaden pomiar nie spełnia warunku.
+
+Dla granicy 80 plik wynikowy powinien zawierać:
+
+module,reading
+camera,85
+antenna,80
+probe,92
+10. Udział nieudanych testów 
+
+Plik test_results.csv zawiera podsumowanie testów modułów. Kolumna tested określa liczbę prób, a failed liczbę prób nieudanych. Każdy moduł występuje w jednym wierszu.
+
+module,tested,failed
+probe,10,3
+camera,8,2
+antenna,0,0
+relay,5,0
+Napisz funkcję find_high_failure_rates(path, threshold), która odczyta plik przez csv.DictReader i zwróci listę krotek (module, failure_rate) dla modułów, w których odsetek nieudanych prób jest większy lub równy progowi. Podaj próg i wynik w procentach. Pomiń moduły z tested równym 0. Zachowaj kolejność modułów z pliku.
+
+Dla progu 25 oczekiwany wynik to [("probe", 30.0), ("camera", 25.0)].
