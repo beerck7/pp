@@ -1,0 +1,6 @@
+module,sent,received
+probe,100,95
+camera,80,80
+antenna,0,0
+relay,50,ERROR
+sensor,40,30
